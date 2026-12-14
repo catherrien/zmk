@@ -45,7 +45,7 @@ static const struct device *battery;
 #endif
 
 extern struct bt_conn *destination_connection();
-extern int bt_bas_set_battery_level(struct bt_conn *conn,uint8_t level);
+static int bt_bas_set_battery_level_fix(struct bt_conn *conn,uint8_t level) {ARG_UNUSED(conn); return bt_bas_set_battery_level(level);}
 extern void bt_conn_unref(struct bt_conn *conn);
 
 static int zmk_battery_update(const struct device *battery) {
@@ -99,7 +99,7 @@ static int zmk_battery_update(const struct device *battery) {
 
         // rc = bt_bas_set_battery_level(last_state_of_charge);
         struct bt_conn *conn=destination_connection();
-        rc = bt_bas_set_battery_level(conn,last_state_of_charge);
+        rc = bt_bas_set_battery_level_fix(conn,last_state_of_charge);
         bt_conn_unref(conn);
 
         if (rc != 0) {
