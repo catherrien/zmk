@@ -24,7 +24,7 @@ jobs:
 
       - name: Build keychron_b1_usn firmware
         run: |
-          west build -s app -b keychron_b1 -- -DSHIELD=keychron_b1_usn
+          west build -s app -b keychron -- -DSHIELD=keychron_b1_usn
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
