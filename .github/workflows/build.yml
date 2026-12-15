@@ -21,8 +21,10 @@ jobs:
 
       - name: Build settings_reset firmware
         run: |
-          printf '/delete-node/ &kscan_matrix;\n' > /tmp/reset_kscan.overlay
-          west build -d build/reset -s app -b keychron -- -DSHIELD=settings_reset -DEXTRA_DTC_OVERLAY_FILE=/tmp/reset_kscan.overlay
+          cat << 'EOF' > /tmp/reset_kscan.overlay
+          /delete-node/ &kscan0;
+          EOF
+          west build -d build/reset -s app -b keychron -- -DSHIELD=settings_reset -DDTC_OVERLAY_FILE=/tmp/reset_kscan.overlay
 
       # Uncomment this block and comment out the settings_reset step above after flashing settings_reset:
       # - name: Build keychron_b1_usn firmware
