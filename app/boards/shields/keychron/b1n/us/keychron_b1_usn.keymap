@@ -262,6 +262,7 @@
         };
         //win
         layer_five {
+		bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp KP_DIVIDE  &kp KP_MULTIPLY  &kp LPAR  &kp RPAR  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &kp K_CALCULATOR  &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_MINUS  &trans  &trans  &trans
