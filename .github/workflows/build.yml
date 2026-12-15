@@ -19,13 +19,18 @@ jobs:
           west update --narrow -o=--depth=1
           west zephyr-export
 
-      - name: Build keychron_b1_usn firmware
+      - name: Build settings_reset firmware
         run: |
-          # west build -s app -b keychron -- -DSHIELD=keychron_b1_usn
-          west build -d build/reset -s app -b keychron -- -DSHIELD=settings_reset
+          printf '/delete-node/ &kscan_matrix;\n' > /tmp/reset_kscan.overlay
+          west build -d build/reset -s app -b keychron -- -DSHIELD=settings_reset -DEXTRA_DTC_OVERLAY_FILE=/tmp/reset_kscan.overlay
+
+      # Uncomment this block and comment out the settings_reset step above after flashing settings_reset:
+      # - name: Build keychron_b1_usn firmware
+      #   run: |
+      #     west build -s app -b keychron -- -DSHIELD=keychron_b1_usn
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
         with:
-          name: keychron-b1-usn-firmware
-          path: build/zephyr/zmk.uf2
+          name: keychron-b1-usn-reset-firmware
+          path: build/reset/zephyr/zmk.uf2
