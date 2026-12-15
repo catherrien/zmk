@@ -249,7 +249,7 @@ void via_ee_read_all(void) {
     }
 #endif     
 
-    // via_ee_read_keymaps();
+    via_ee_read_keymaps();
     // via_ee_read_changed_keys();
 
 #ifdef ENCODER_MAP_ENABLE
