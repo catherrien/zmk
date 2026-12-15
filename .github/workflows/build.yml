@@ -21,7 +21,8 @@ jobs:
 
       - name: Build keychron_b1_usn firmware
         run: |
-          west build -s app -b keychron -- -DSHIELD=keychron_b1_usn
+          # west build -s app -b keychron -- -DSHIELD=keychron_b1_usn
+          west build -d build/reset -s app -b keychron -- -DSHIELD=settings_reset
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
