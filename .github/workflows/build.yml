@@ -2,9 +2,6 @@ name: Build Keychron B1 Pro (US)
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - keychron_bpro
 
 jobs:
   build:
